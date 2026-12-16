@@ -26,7 +26,9 @@
 <body>
 
   <div class="loading-screen" role="status" aria-label="Loading portfolio">
-    <span class="loading-mark">SM</span>
+    <span class="loading-avatar">
+      <img class="loading-profile" src="media/output-image%20(3).png" alt="" fetchpriority="high" />
+    </span>
     <span class="loading-label">S M Amir Hamza</span>
     <span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>
   </div>
@@ -34,30 +36,11 @@
   <!-- HEADER -->
 
   <header class="site-header">
-
-    <a class="brand" href="#home" aria-label="Amir Hamza - Home">
-      <span>SM</span>
-      S M AMIR HAMZA
-    </a>
-
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="navigation"
-      aria-label="Open navigation menu"
-    >
-      Menu
-    </button>
-
     <nav
       id="navigation"
       class="navigation"
       aria-label="Main navigation"
     >
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#media">Media</a>
       <a href="#contact">Contact</a>
@@ -73,9 +56,19 @@
     <section class="hero container" id="home">
 
       <div class="hero-copy reveal">
+        <p class="eyebrow"><i aria-hidden="true"></i>BACKEND DEVELOPER</p>
         <h1>S M Amir Hamza</h1>
-        <p class="hero-role">Python &amp; Django Backend Developer</p>
+        <p class="hero-role">
+          <span class="hero-role-prefix">I build </span>
+          <span class="role-rotator" data-roles="Python &amp; Django applications|RESTful APIs|reliable web experiences" aria-hidden="true">Python &amp; Django applications</span>
+          <span class="role-cursor" aria-hidden="true"></span>
+          <span class="visually-hidden">Python and Django applications, RESTful APIs, and reliable web experiences.</span>
+        </p>
+        <p class="hero-intro">I am a detail oriented backend developer, specialising in Python, Django and RESTful APIs. Experience building multi-tenant SaaS application and e-commerce platforms.</p>
         <p class="hero-location"><span aria-hidden="true">⌖</span>Faridpur, Bangladesh</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#about"><span aria-hidden="true">↓</span>About me</a>
+        </div>
         <div class="hero-socials">
           <a href="https://github.com/smamir-hamzah" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/s-m-amir-hamzah" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -97,97 +90,112 @@
     <!-- ABOUT SECTION -->
 
     <section class="about section" id="about">
-      <div class="container about-layout">
-        <div class="about-intro reveal">
-          <div class="section-heading">
-            <h2>About</h2>
-            <span class="heading-rule" aria-hidden="true"></span>
-          </div>
-          <p>I completed a Diploma in Computer Science and Technology with a CGPA of 3.53.</p>
-          <p>My training at Creative IT Institute focused on Python, Django, and web application development.</p>
-          <p>I am focused on Python, Django, and backend development.</p>
+      <div class="container">
+        <div class="section-heading about-heading reveal">
+          <h2>About me</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
         </div>
+        <div class="about-layout">
+          <div class="about-intro reveal">
+            <p>Detail-oriented Backend Developer with a focus on Python and Django. I have experience creating web applications and RESTful APIs.</p>
+            <p>I also work with HTML, CSS, Tailwind CSS, and Bootstrap, and have a basic familiarity with React.</p>
 
-        <aside class="about-sidebar reveal">
-          <div class="resume-preview">
-            <div class="resume-preview-bar">
-              <span>RESUME</span>
+            <div class="profile-block" id="education">
+              <div class="section-heading">
+                <h2>Education</h2>
+                <span class="heading-rule" aria-hidden="true"></span>
+              </div>
+              <div class="education-list">
+                <article class="education-card">
+                  <span class="education-marker" aria-hidden="true"></span>
+                  <div>
+                    <h3>2019 - 2021</h3>
+                    <h3>Faridpur Government College</h3>
+                    <p>Higher Secondary Certificate (HSC)</p>
+                    <p>Business Studies</p>
+                  </div>
+                  <strong>GPA: 3.50</strong>
+                </article>
+                <article class="education-card">
+                  <span class="education-marker" aria-hidden="true"></span>
+                  <div>
+                    <h3>2021 - 2026</h3>
+                    <h3>National Polytechnic Institute, Faridpur</h3>
+                    <p>Diploma in Computer Science &amp; Technology</p>
+                    <p>Computer Science and Technology</p>
+                  </div>
+                  <strong>CGPA: 3.53</strong>
+                </article>
+                <article class="education-card">
+                  <span class="education-marker" aria-hidden="true"></span>
+                  <div>
+                    <h3>September 2025 - November 2025</h3>
+                    <h3>Creative IT Institute</h3>
+                    <p>Industrial Attachment in Web Development with Python & Django</p>
+                    <p>Completed</p>
+                  </div>
+                  <strong>Completed</strong>
+                </article>
+                <article class="education-card">
+                  <span class="education-marker" aria-hidden="true"></span>
+                  <div>
+                    <h3>2027 - Ongoing</h3>
+                    <h3>Northern University Bangladesh</h3>
+                    <p>Bachelor of Science</p>
+                    <p>Computer Science and Engineering</p>
+                  </div>
+                  <strong></strong>
+                </article>
+              </div>
+            </div>
+
+            <div class="profile-block experience-block">
+              <div class="section-heading">
+                <h2>Experience</h2>
+                <span class="heading-rule" aria-hidden="true"></span>
+              </div>
+              <p>I am a detail oriented backend developer, specialising in Python, Django and RESTful APIs. Experience building multi-tenant SaaS application and e-commerce platforms.</p>
+            </div>
+
+            <div class="profile-block" id="skills">
+              <div class="section-heading">
+                <h2>Skills</h2>
+                <span class="heading-rule" aria-hidden="true"></span>
+              </div>
+              <div class="skills-grid" id="skills-grid"></div>
+            </div>
+          </div>
+
+          <aside class="about-sidebar reveal">
+            <div class="resume-preview">
+              <div class="resume-preview-bar">
+                <span>RESUME</span>
+                <a
+                  href="media/S%20M%20Amir%20Hamza%20Backend%20Developer%20Python%20%26%20Django%20Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open resume in a new tab"
+                >↗</a>
+              </div>
+              <div class="resume-preview-page">
+                <iframe
+                  class="resume-pdf-frame"
+                  src="media/S%20M%20Amir%20Hamza%20Backend%20Developer%20Python%20%26%20Django%20Resume.pdf#toolbar=0&navpanes=0&view=FitH"
+                  title="Résumé PDF preview"
+                  loading="lazy"
+                ></iframe>
+              </div>
               <a
+                class="resume-preview-footer"
                 href="media/S%20M%20Amir%20Hamza%20Backend%20Developer%20Python%20%26%20Django%20Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open resume in a new tab"
-              >↗</a>
+              >Open full resume ↗</a>
             </div>
-            <div class="resume-preview-page">
-              <iframe
-                class="resume-pdf-frame"
-                src="media/S%20M%20Amir%20Hamza%20Backend%20Developer%20Python%20%26%20Django%20Resume.pdf#toolbar=0&navpanes=0&view=FitH"
-                title="Résumé PDF preview"
-                loading="lazy"
-              ></iframe>
-            </div>
-            <a
-              class="resume-preview-footer"
-              href="media/S%20M%20Amir%20Hamza%20Backend%20Developer%20Python%20%26%20Django%20Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Open full resume ↗</a>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
-
-    <section class="education section container" id="education">
-      <div class="section-heading reveal">
-        <h2>Education</h2>
-        <span class="heading-rule" aria-hidden="true"></span>
-      </div>
-      <div class="education-list reveal">
-        <article class="education-card">
-          <span class="education-marker" aria-hidden="true"></span>
-          <div>
-            <h3>Diploma in Computer Science &amp; Technology</h3>
-            <p>Computer Science and Technology</p>
-          </div>
-          <strong>CGPA: 3.53</strong>
-        </article>
-        <article class="education-card">
-          <span class="education-marker" aria-hidden="true"></span>
-          <div>
-            <h3>Faridpur Government College</h3>
-            <p>Business studio</p>
-          </div>
-          <strong>GPA: 3.50</strong>
-        </article>
-        <article class="education-card">
-          <span class="education-marker" aria-hidden="true"></span>
-          <div>
-            <h3>Creative IT Institute</h3>
-            <p>Python, Django, and Web Application Development</p>
-          </div>
-          <strong>Completed</strong>
-        </article>
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-
-    <section class="section container" id="skills">
-
-      <div class="section-heading reveal">
-
-        <h2>Skills</h2>
-        <span class="heading-rule" aria-hidden="true"></span>
-
-      </div>
-
-      <div class="skills-grid" id="skills-grid">
-        <!-- Skills generated by JavaScript -->
-      </div>
-
-    </section>
-
 
     <!-- PROJECTS SECTION -->
 
@@ -247,6 +255,9 @@
             smamirhamzah@gmail.com ↗
           </a>
 
+          <a class="phone-link" href="tel:+8801309026220">01309026220</a>
+
+          <p class="contact-location"><span aria-hidden="true">⌖</span>Faridpur, Bangladesh</p>
 
           <div class="socials">
 

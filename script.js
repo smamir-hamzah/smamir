@@ -9,25 +9,37 @@ const skills = [
   ['DRF', 'Django REST Framework', 'REST API development'],
   ['JWT', 'JWT Authentication', 'Secure authentication'],
   ['PG', 'PostgreSQL', 'Relational database'],
-  ['SQL', 'SQLite & MySQL', 'Database management'],
+  ['Ne', 'Neon — PostgreSQL', 'Hosted PostgreSQL'],
+  ['My', 'MySQL', 'Relational database'],
+  ['Sq', 'SQLite', 'Lightweight relational database'],
+  ['Re', 'Render', 'Website deployment'],
+  ['Dk', 'Docker', 'Basic familiarity'],
   ['Git', 'Git & GitHub', 'Version control'],
   ['HT', 'HTML & CSS', 'Frontend fundamentals'],
   ['TW', 'Tailwind CSS', 'UI styling'],
+  ['Bs', 'Bootstrap', 'Responsive UI styling'],
+  ['Re', 'React', 'Basic familiarity'],
 ];
 
 const skillIconSlugs = {
   Python: 'python',
   Django: 'django',
   PostgreSQL: 'postgresql',
+  'Neon — PostgreSQL': 'neon',
+  Render: 'render',
+  Docker: 'docker',
   'Git & GitHub': 'git',
   'HTML & CSS': 'html5',
   'Tailwind CSS': 'tailwindcss',
+  Bootstrap: 'bootstrap',
+  React: 'react',
 };
 
 const skillVectorIcons = {
   'Django REST Framework': '<svg class="skill-vector-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg>',
   'JWT Authentication': '<svg class="skill-vector-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5l-8-3Z"/><rect x="8" y="10" width="8" height="6" rx="1"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/></svg>',
-  'SQLite & MySQL': '<svg class="skill-vector-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
+  MySQL: '<svg class="skill-vector-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
+  SQLite: '<svg class="skill-vector-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
 };
 
 
@@ -341,57 +353,42 @@ textRevealElements.forEach(element => {
   element.replaceChildren(fragment);
 });
 
+const roleRotator = document.querySelector('.role-rotator');
+const prefersReducedMotionForTyping = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* =====================================
-   MOBILE NAVIGATION
-===================================== */
+if (roleRotator && !prefersReducedMotionForTyping) {
+  const roles = roleRotator.dataset.roles.split('|');
+  let roleIndex = 0;
+  let characterIndex = roles[0].length;
+  let deleting = true;
 
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.navigation');
+  function animateRole() {
+    const role = roles[roleIndex];
+    roleRotator.textContent = role.slice(0, characterIndex);
 
-if (menuButton && navigation) {
+    if (deleting) {
+      characterIndex -= 1;
+      if (characterIndex < 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        characterIndex = 0;
+        window.setTimeout(animateRole, 300);
+        return;
+      }
+      window.setTimeout(animateRole, 42);
+      return;
+    }
 
-  function closeMenu() {
-    navigation.classList.remove('open');
-
-    menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.textContent = 'Menu';
-    menuButton.setAttribute('aria-label', 'Open navigation menu');
+    characterIndex += 1;
+    if (characterIndex > roles[roleIndex].length) {
+      deleting = true;
+      window.setTimeout(animateRole, 1500);
+      return;
+    }
+    window.setTimeout(animateRole, 78);
   }
 
-  function toggleMenu() {
-    const isOpen = navigation.classList.toggle('open');
-
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-    menuButton.textContent = isOpen ? 'Close' : 'Menu';
-    menuButton.setAttribute(
-      'aria-label',
-      isOpen ? 'Close navigation menu' : 'Open navigation menu'
-    );
-  }
-
-  menuButton.addEventListener('click', toggleMenu);
-
-  // Close after selecting a navigation link
-  navigation.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  // Close using Escape key
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      closeMenu();
-      menuButton.focus();
-    }
-  });
-
-  // Close if the screen becomes desktop-sized
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 700) {
-      closeMenu();
-    }
-  });
-
+  window.setTimeout(animateRole, 1700);
 }
 
 
