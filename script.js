@@ -51,11 +51,11 @@ const projects = [
   
   {
     images: [
-      'media/project1/auro 1.png',
-      'media/project1/auro 2.png',
-      'media/project1/auro 3.png',
-      'media/project1/auro 4.png',
-      'media/project1/auro 5.png',
+      'media/shop/shop.png',
+      'media/shop/shop1.png',
+      'media/shop/shop3.png',
+      'media/shop/shop4.png',
+      'media/shop/shop5.png',
     ],
     title: 'Aura Shop – E-commerce Application',
     description: `Developed a complete Django-based e-commerce application for small businesses to manage products, customers, shopping carts, and orders.
@@ -84,12 +84,15 @@ const projects = [
 
   {
     images: [
-      'media/project/sass6.png',
-      'media/project/sass7.png',
-      'media/project/sass 1.png',
-      'media/project/sass4.png',
-      'media/project/sass5.png',
-      'media/project/sass10.png',
+      'media/tenant/tenant.png',
+      'media/tenant/tenant1.png',
+      'media/tenant/tenant3.png',
+      'media/tenant/tenant4.png',
+      'media/tenant/tenant5.png',
+      'media/tenant/tenant6.png',
+      'media/tenant/tenant7.png',
+      'media/tenant/tenant8.png',
+      'media/tenant/tenant9.png',
     ],
     title: 'Sitenin — SaaS ERP',
     
