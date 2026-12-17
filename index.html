@@ -65,7 +65,7 @@
           <span class="visually-hidden">Python and Django applications, RESTful APIs, and reliable web experiences.</span>
         </p>
         <p class="hero-intro">I am a detail oriented backend developer, specialising in Python, Django and RESTful APIs. Experience building multi-tenant SaaS application and e-commerce platforms.</p>
-        <p class="hero-location"><span aria-hidden="true">⌖</span>Faridpur, Bangladesh</p>
+        <p class="hero-location"><span aria-hidden="true">⌖</span>Sukrabd Dhanmondi 32, Dhaka, Bangladesh</p>
         <div class="hero-actions">
           <a class="button primary" href="#about"><span aria-hidden="true">↓</span>About me</a>
         </div>
@@ -257,7 +257,7 @@
 
           <a class="phone-link" href="tel:+8801309026220">01309026220</a>
 
-          <p class="contact-location"><span aria-hidden="true">⌖</span>Faridpur, Bangladesh</p>
+          <p class="contact-location"><span aria-hidden="true">⌖</span>Sukrabd Dhanmondi 32, Dhaka, Bangladesh</p>
 
           <div class="socials">
 
@@ -294,10 +294,22 @@
       <button class="icon-button project-dialog-close" type="button" aria-label="Close project details">×</button>
       <p class="project-dialog-category" id="project-dialog-category"></p>
       <h2 id="project-dialog-title"></h2>
-      <img class="project-dialog-image" id="project-dialog-image" alt="" hidden>
+      <div class="project-dialog-gallery" id="project-dialog-gallery" hidden>
+        <img class="project-dialog-image" id="project-dialog-image" alt="">
+        <button class="dialog-image-zoom" id="project-dialog-zoom" type="button" aria-label="Open photo zoom view">⤢ <span>Zoom image</span></button>
+        <button class="dialog-gallery-button dialog-gallery-prev" id="project-dialog-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="dialog-gallery-button dialog-gallery-next" id="project-dialog-next" type="button" aria-label="Next photo">›</button>
+        <span class="dialog-gallery-count" id="project-dialog-count"></span>
+      </div>
       <p class="project-dialog-description" id="project-dialog-description"></p>
       <div class="project-dialog-tags" id="project-dialog-tags"></div>
     </section>
+    <div class="project-image-zoom" id="project-image-zoom" hidden>
+      <button class="project-image-zoom-toggle" id="project-image-zoom-toggle" type="button" aria-pressed="false">Zoom in</button>
+      <button class="project-image-zoom-close" id="project-image-zoom-close" type="button" aria-label="Close zoom view">×</button>
+      <img id="project-image-zoomed" alt="">
+      <p>Use “Zoom in” to view the image at full resolution</p>
+    </div>
   </div>
 
   <!-- FOOTER -->

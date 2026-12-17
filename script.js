@@ -48,53 +48,96 @@ const skillVectorIcons = {
 ===================================== */
 
 const projects = [
+  
   {
-    title: 'E-commerce Application',
+    images: [
+      'media/project1/auro 1.png',
+      'media/project1/auro 2.png',
+      'media/project1/auro 3.png',
+      'media/project1/auro 4.png',
+      'media/project1/auro 5.png',
+    ],
+    title: 'Aura Shop – E-commerce Application',
+    description: `Developed a complete Django-based e-commerce application for small businesses to manage products, customers, shopping carts, and orders.
+      Key Features:
+      • Public product browsing without registration.
+      • View all products and detailed product information.
+      • Add products to the shopping cart without creating an account.
+      • Customer registration, login, and account management.
+      • Product and inventory management.
+      • Order placement and order management.
+      • Responsive and user-friendly interface.
 
-    description:
-      'A complete e-commerce application developed for small businesses, featuring product management, shopping cart, customer accounts and order workflows.',
+      Technologies Used:
+      Python, Django, HTML, CSS, Bootstrap, JavaScript, and SQL Database.`,
 
-    tags: ['Python', 'Django', 'SQLite', 'Bootstrap'],
-  },
+    tags: [
+        'Python',
+        'Django',
+        'CSS',
+        'Twailwind CSS',
+        'JavaScript',
+        'MySQL',
+        'Session key',
+    ],
+},
 
   {
-    image: 'media/BA.png',
+    images: [
+      'media/project/sass6.png',
+      'media/project/sass7.png',
+      'media/project/sass 1.png',
+      'media/project/sass4.png',
+      'media/project/sass5.png',
+      'media/project/sass10.png',
+    ],
     title: 'Sitenin — SaaS ERP',
     
     description:
       'A multi-tenant SaaS ERP backend with tenant management, employee roles, customer accounts, JWT authentication and business API workflows.',
 
-    tags: ['Django', 'DRF', 'JWT', 'PostgreSQL'],
+    tags: ['Python', 'Django', 'DRF', 'JWT', 'PostgreSQL','Neon PostgreSQL','Postman', 'Render', 'Tailwind CSS','react'],
   },
 
   {
-    title: 'Authentication System',
+    images: [
+      'media/project2/car.png',
+      'media/project2/car 1.png',
+      'media/project2/car 2.png',
+      'media/project2/car 3.png',
+      'media/project2/car 4.png',
+      'media/project2/car 5.png',
+      'media/project2/car 6.png',
+    ],
+
+    title: 'Car Center Management Application',
 
     description:
-      'Backend authentication features including custom user management, OTP email verification, secure login and role-based access control.',
+      'Developed a web-based Car Center Management Application designed for small car business owners to manage car rentals and sales through a simple and user-friendly platform.Key Features: Car listing and inventory management.Car rental and sales management.Online car booking and reservation system.Google OAuth authentication. Customer registration and login.Booking and customer management dashboard.Technologies Used: Python, Django, HTML, CSS, JavaScript, Google OAuth.',
 
-    tags: ['Python', 'Django', 'JWT', 'Email OTP'],
+    tags: ['Python', 'Django', 'SQLite' ,'Email OTP', 'Google OAuth'],
   },
 
   {
     title: 'REST API Development',
 
     description:
-      'API development using Django REST Framework, including CRUD operations, serializers, permissions and database integration.',
+      'This project involves for API testing and API development using Django REST Framework, including CRUD operations, serializers, permissions and database to project integration .',
 
-    tags: ['DRF', 'REST API', 'Python', 'SQL'],
+    tags: ['DRF', 'REST API', 'Python', 'SQLlite', 'PostgreSQL'],
   },
 ];
 
 const mediaItems = [
-  {
+    {
     category: 'project',
-    title: 'Sitenin ERP System Architecture',
+    title: 'Sitenin ERP – E-commerce Owner Journey',
     description:
-      'System architecture diagram showing the React frontend, Django REST Framework backend, PostgreSQL data models, authentication flow, and main application components.',
-    image: 'media/BA.png',
-    tags: ['React', 'Django REST Framework', 'PostgreSQL'],
+      'Developed a multi-tenant SaaS-based ERP and e-commerce management platform that enables business owners to manage their online stores, products, customers, orders, payments, and business expenses from a centralized dashboard.',
+    image: 'media/oj.png',
+    tags: ['E-commerce', 'Customer journey', 'Sitenin ERP'],
   },
+
   {
     category: 'project',
     title: 'Sitenin ERP Customer Journey',
@@ -108,7 +151,14 @@ const mediaItems = [
     title: 'Profile portrait',
     description: 'Portrait photo of S M Amir Hamza.',
     image: 'media/output-image%20(3).png',
-    tags: [],
+    tags: ['Amir Hamza', 'Portrait', 'Photography'],
+  },
+    {
+    category: 'personal',
+    title: 'Profile portrait',
+    description: 'Portrait photo of S M Amir Hamza.',
+    image: 'media/ah.jpg',
+    tags: ['Amir Hamza', 'Portrait', 'Photography'],
   },
 ];
 
@@ -158,9 +208,16 @@ const projectGrid = document.querySelector('#project-grid');
 if (projectGrid) {
   projectGrid.innerHTML = projects.map((project, index) => `
     <button class="project-card" type="button" data-project-index="${index}" aria-haspopup="dialog">
-      ${project.image ? `
-        <span class="project-image-wrap">
-          <img src="${project.image}" alt="" loading="lazy">
+      ${project.images?.length || project.image ? `
+        <span class="project-image-wrap project-card-gallery" data-gallery-index="0">
+          <img src="${project.images?.[0] || project.image}" alt="${project.title}" loading="lazy">
+          ${project.images?.length > 1 ? `
+            <span class="gallery-controls" aria-label="Project photos">
+              <span class="gallery-button gallery-prev" data-gallery-direction="-1" aria-label="Previous photo">‹</span>
+              <span class="gallery-count">1 / ${project.images.length}</span>
+              <span class="gallery-button gallery-next" data-gallery-direction="1" aria-label="Next photo">›</span>
+            </span>
+          ` : ''}
         </span>
       ` : ''}
       <span class="project-card-content">
@@ -232,13 +289,25 @@ const projectDialog = document.querySelector('#project-dialog');
 const projectDialogTitle = document.querySelector('#project-dialog-title');
 const projectDialogDescription = document.querySelector('#project-dialog-description');
 const projectDialogImage = document.querySelector('#project-dialog-image');
+const projectDialogGallery = document.querySelector('#project-dialog-gallery');
+const projectDialogPrev = document.querySelector('#project-dialog-prev');
+const projectDialogNext = document.querySelector('#project-dialog-next');
+const projectDialogCount = document.querySelector('#project-dialog-count');
+const projectDialogZoom = document.querySelector('#project-dialog-zoom');
+const projectImageZoom = document.querySelector('#project-image-zoom');
+const projectImageZoomed = document.querySelector('#project-image-zoomed');
+const projectImageZoomToggle = document.querySelector('#project-image-zoom-toggle');
+const projectImageZoomClose = document.querySelector('#project-image-zoom-close');
 const projectDialogTags = document.querySelector('#project-dialog-tags');
 const projectDialogCategory = document.querySelector('#project-dialog-category');
 const projectDialogClose = document.querySelector('.project-dialog-close');
 let projectDialogTrigger;
+let dialogGalleryImages = [];
+let dialogGalleryIndex = 0;
 
 function closeProjectDialog() {
   if (projectDialog.hidden) return;
+  closeImageZoom();
   projectDialog.hidden = true;
   projectDialog.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('dialog-open');
@@ -254,14 +323,9 @@ function openDetailsDialog(item, trigger, categoryLabel) {
       chip.textContent = tag;
       return chip;
   }));
-  if (item.image) {
-    projectDialogImage.src = item.image;
-    projectDialogImage.alt = item.title;
-    projectDialogImage.hidden = false;
-  } else {
-    projectDialogImage.removeAttribute('src');
-    projectDialogImage.hidden = true;
-  }
+  dialogGalleryImages = item.images?.length ? item.images : (item.image ? [item.image] : []);
+  dialogGalleryIndex = 0;
+  updateDialogGallery(item.title);
 
   projectDialogTrigger = trigger;
   projectDialog.hidden = false;
@@ -270,10 +334,77 @@ function openDetailsDialog(item, trigger, categoryLabel) {
   projectDialogClose.focus();
 }
 
+function updateDialogGallery(title) {
+  if (!dialogGalleryImages.length) {
+    projectDialogGallery.hidden = true;
+    return;
+  }
+
+  projectDialogGallery.hidden = false;
+  projectDialogImage.src = dialogGalleryImages[dialogGalleryIndex];
+  projectDialogImage.alt = `${title} - photo ${dialogGalleryIndex + 1}`;
+  if (!projectImageZoom.hidden) {
+    projectImageZoomed.src = projectDialogImage.src;
+    projectImageZoomed.alt = projectDialogImage.alt;
+    projectImageZoomed.classList.remove('is-zoomed');
+  }
+  projectDialogCount.textContent = `${dialogGalleryIndex + 1} / ${dialogGalleryImages.length}`;
+  const multiple = dialogGalleryImages.length > 1;
+  projectDialogPrev.hidden = !multiple;
+  projectDialogNext.hidden = !multiple;
+  projectDialogCount.hidden = !multiple;
+}
+
+function moveDialogGallery(direction, title) {
+  if (dialogGalleryImages.length < 2) return;
+  dialogGalleryIndex = (dialogGalleryIndex + direction + dialogGalleryImages.length) % dialogGalleryImages.length;
+  updateDialogGallery(title);
+}
+
+function openImageZoom() {
+  projectImageZoomed.src = projectDialogImage.src;
+  projectImageZoomed.alt = projectDialogImage.alt;
+  projectImageZoomed.classList.remove('is-zoomed');
+  projectImageZoomToggle.textContent = 'Zoom in';
+  projectImageZoomToggle.setAttribute('aria-pressed', 'false');
+  projectImageZoom.hidden = false;
+  projectImageZoomClose.focus();
+}
+
+function toggleImageZoom() {
+  const isZoomed = projectImageZoomed.classList.toggle('is-zoomed');
+  projectImageZoomToggle.textContent = isZoomed ? 'Zoom out' : 'Zoom in';
+  projectImageZoomToggle.setAttribute('aria-pressed', String(isZoomed));
+}
+
+function closeImageZoom() {
+  if (projectImageZoom.hidden) return;
+  projectImageZoom.hidden = true;
+  projectDialogZoom.focus();
+}
+
 if (projectDialog) {
   document.addEventListener('click', event => {
     const projectCard = event.target.closest('[data-project-index]');
     const mediaCard = event.target.closest('[data-media-index]');
+    const galleryDirection = event.target.closest('[data-gallery-direction]');
+
+    if (galleryDirection) {
+      event.preventDefault();
+      event.stopPropagation();
+      const card = galleryDirection.closest('[data-project-index]');
+      const project = projects[Number(card?.dataset.projectIndex)];
+      if (!card || !project?.images?.length) return;
+      const gallery = card.querySelector('.project-card-gallery');
+      const image = gallery.querySelector('img');
+      let index = Number(gallery.dataset.galleryIndex || 0);
+      index = (index + Number(galleryDirection.dataset.galleryDirection) + project.images.length) % project.images.length;
+      gallery.dataset.galleryIndex = String(index);
+      image.src = project.images[index];
+      image.alt = `${project.title} - photo ${index + 1}`;
+      gallery.querySelector('.gallery-count').textContent = `${index + 1} / ${project.images.length}`;
+      return;
+    }
 
     if (projectCard && projectGrid?.contains(projectCard)) {
       const project = projects[Number(projectCard.dataset.projectIndex)];
@@ -290,8 +421,27 @@ if (projectDialog) {
     }
   });
 
+  projectDialogPrev?.addEventListener('click', () => {
+    moveDialogGallery(-1, projectDialogTitle.textContent);
+  });
+
+  projectDialogNext?.addEventListener('click', () => {
+    moveDialogGallery(1, projectDialogTitle.textContent);
+  });
+
+  projectDialogZoom?.addEventListener('click', openImageZoom);
+  projectImageZoomClose?.addEventListener('click', closeImageZoom);
+  projectImageZoom?.addEventListener('click', event => {
+    if (event.target === projectImageZoom) closeImageZoom();
+  });
+  projectImageZoomToggle?.addEventListener('click', toggleImageZoom);
+  projectImageZoomed?.addEventListener('click', toggleImageZoom);
+
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeProjectDialog();
+    if (event.key === 'Escape') {
+      if (!projectImageZoom.hidden) closeImageZoom();
+      else closeProjectDialog();
+    }
   });
 }
 
@@ -299,7 +449,7 @@ const loadingScreen = document.querySelector('.loading-screen');
 
 if (loadingScreen) {
   const loadingStartedAt = performance.now();
-  const minimumLoadingTime = 700;
+  const minimumLoadingTime = 500;
   let loadingFinished = document.readyState === 'complete';
   let loadingHidden = false;
 
